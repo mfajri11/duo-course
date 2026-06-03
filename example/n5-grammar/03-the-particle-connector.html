@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Particle Connector — N5 Grammar Blueprint</title>
+  <meta name="description" content="Practice constructing complete Japanese sentences dynamically using structural particle slots." />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .connector-playground {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .connector-blocks {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .block-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .block-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .word-block {
+      appearance: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .word-block:hover {
+      background: var(--bg-secondary);
+      border-color: var(--border-emphasis);
+    }
+    .word-block.selected {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .connector-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .sentence-output-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: center;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+    }
+    .jp-sentence {
+      font-size: clamp(18px, 3.5vw, 22px);
+      font-weight: 700;
+      color: var(--accent-text);
+      letter-spacing: 1px;
+      margin: 0;
+    }
+    .en-sentence {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .connector-playground {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page-kind="lesson" data-course-slug="n5-grammar" data-lesson-id="the-particle-connector">
+  <div class="page-wrapper">
+    <div class="page-tools page-tools-split">
+      <button type="button" class="theme-toggle" id="theme-toggle">Switch to dark</button>
+      <button type="button" class="bookmark-btn" id="bookmark-toggle" aria-pressed="false">Save lesson</button>
+    </div>
+
+    <nav class="nav-header">
+      <a href="index.html" class="nav-back">← Back to course</a>
+      <span class="nav-position">Lesson 3 of 12</span>
+    </nav>
+
+    <div class="progress-container"><div class="progress-bar" style="width: 25%"></div></div>
+    <p class="progress-label">Section 1: The Particles Blueprint (Sentence Geometry)</p>
+
+    <header class="lesson-header">
+      <span class="lesson-number">Lesson 3</span>
+      <h1>The Particle Connector</h1>
+      <p class="lesson-subtitle">Practice constructing complete Japanese sentences dynamically using structural particle slots.</p>
+      <div class="tag-row lesson-tag-row">
+        <span class="tag">5 mins</span>
+        <span class="tag" id="lesson-status-pill">Not completed yet</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="lesson-slides" class="lesson-slides">
+        
+        <!-- Slide 1 -->
+        <div class="slide active" data-slide-index="0">
+          <h2>Interactive Sentence Geometry</h2>
+          <p>Let's put N5 particles into action. Below is a <strong>Sentence Connector</strong> board. Select one word from each grammatical category to slot them into a standard Subject-Object-Verb (SOV) structure.</p>
+          <p>Watch how particles bind nouns to actions and generate literal translations in real time.</p>
+          
+          <div class="playground-box">
+            <div class="connector-playground">
+              <!-- Selectors -->
+              <div class="connector-blocks">
+                <div>
+                  <div class="block-group-title">1. Topic (Noun + は)</div>
+                  <div class="block-row" id="row-topic">
+                    <button type="button" class="word-block selected" data-val="わたしは" data-en="As for me, I">わたし (I)</button>
+                    <button type="button" class="word-block" data-val="ともだちは" data-en="As for my friend, they">ともだち (Friend)</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="block-group-title">2. Destination / Scene (Noun + で/に)</div>
+                  <div class="block-row" id="row-location">
+                    <button type="button" class="word-block selected" data-val="としょかんで" data-en="at the library">としょかん (Library) + で</button>
+                    <button type="button" class="word-block" data-val="うちに" data-en="to home">うち (Home) + に</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="block-group-title">3. Object (Noun + を)</div>
+                  <div class="block-row" id="row-object">
+                    <button type="button" class="word-block selected" data-val="ほんを" data-en="a book">ほん (Book)</button>
+                    <button type="button" class="word-block" data-val="りんごを" data-en="an apple">りんご (Apple)</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="block-group-title">4. Ending Action (Verb)</div>
+                  <div class="block-row" id="row-verb">
+                    <button type="button" class="word-block selected" data-val="よみます" data-en="read">よみます (Read)</button>
+                    <button type="button" class="word-block" data-val="たべます" data-en="eat">たべます (Eat)</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Result display -->
+              <div class="connector-display">
+                <div class="playground-visual" style="width: 100%; height: 110px;">
+                  <svg width="180" height="100" viewBox="0 0 180 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Standard grid layout inside playground -->
+                    <rect x="10" y="10" width="160" height="80" rx="6" stroke="var(--border-default)" fill="var(--bg-secondary)"/>
+                    <line x1="10" y1="50" x2="170" y2="50" stroke="var(--border-default)" stroke-width="0.5"/>
+                    
+                    <!-- slots -->
+                    <rect x="20" y="35" width="40" height="30" rx="3" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.5"/>
+                    <text x="40" y="54" fill="var(--accent-text)" font-family="var(--font-sans)" font-size="14" font-weight="700" text-anchor="middle">は</text>
+
+                    <rect x="70" y="35" width="40" height="30" rx="3" fill="var(--bg-card)" stroke="var(--teal)" stroke-width="1.5"/>
+                    <text x="90" y="54" fill="var(--teal)" font-family="var(--font-sans)" font-size="14" font-weight="700" text-anchor="middle">で/に</text>
+
+                    <rect x="120" y="35" width="40" height="30" rx="3" fill="var(--bg-card)" stroke="var(--coral)" stroke-width="1.5"/>
+                    <text x="140" y="54" fill="var(--coral)" font-family="var(--font-sans)" font-size="14" font-weight="700" text-anchor="middle">を</text>
+                  </svg>
+                </div>
+                
+                <div class="sentence-output-card">
+                  <p class="jp-sentence" id="lbl-jp-output">わたしは としょかんで ほんを よみます。</p>
+                  <p class="en-sentence" id="lbl-en-output">As for me, I read a book at the library.</p>
+                </div>
+              </div>
+            </div>
+            <p class="playground-desc">Click different word blocks to modify particles and sentence geometry.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-slide-index="1">
+          <h2>Natural Context Omissions</h2>
+          <p>While compiling long sentences is structurally helpful, in natural Japanese conversation, speakers heavily omit any information that the listener can easily infer from the context.</p>
+          <p>For example, if someone asks you what you are doing in a library, you do not say <code>わたしは としょかんで ほんを よみます</code> (As for me, I read a book in the library). You simply say <code>よみます</code> (Read) or <code>ほんを よみます</code> (Read book). The topic (I) and location (library) are completely dropped, keeping communication fast and efficient.</p>
+          
+          <div class="callout callout-key">
+            <div class="callout-badge key">K</div>
+            <div class="callout-content">
+              <strong>Context Rule</strong>
+              <p>In Japanese sentence geometry, the verb at the very end is the only mandatory element. Everything else—subjects, topics, objects, and locations—can be safely omitted if the context is clear.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-slide-index="2">
+          <h2>N5 Particles Quick Checklist</h2>
+          <p>Ensure you memorize these five key particle labels before sitting for the JLPT N5 exam:</p>
+          
+          <div class="concept-grid">
+            <div class="concept-card">
+              <span class="concept-term">は (wa)</span>
+              <p class="concept-def">Topic marker. Defines the conversational frame.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-term">が (ga)</span>
+              <p class="concept-def">Subject marker. Spotlights the specific actor.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-term">を (o)</span>
+              <p class="concept-def">Object marker. Links action to direct objects.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-term">に / で (ni / de)</span>
+              <p class="concept-def">Location coordinates. に for destinations/existence; で for active actions.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Quiz -->
+        <div class="slide self-check-slide" data-slide-type="self-check" data-slide-index="3">
+          <section class="self-check" aria-labelledby="self-check-title">
+            <h2 id="self-check-title" class="self-check-title">Check your understanding</h2>
+            <p class="self-check-note">Answer both questions to mark this lesson complete.</p>
+            
+            <div class="quiz-question" data-question-id="q1">
+              <p class="quiz-prompt">1. In the standard Japanese sentence order, where does the verb always sit?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct. Japanese is a Subject-Object-Verb (SOV) language; the main verb sits at the end of the sentence.">At the very end of the sentence.</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. English often has verbs near the beginning/middle, but Japanese places them at the absolute end.">At the very beginning, before the topic.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-question-id="q2">
+              <p class="quiz-prompt">2. How does omitting words (like 'わたしは') affect Japanese sentences during active conversation?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct! Japanese heavily omits pronouns like 'I' or 'you' if the context makes it clear who is speaking.">Omitting them is highly common and natural if the topic is already obvious to the listener.</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. Omissions are fully natural and grammatically accepted in natural Japanese speech and reading passages.">It makes the sentence grammatically invalid for JLPT exams.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="slide-nav-controls" id="slide-nav-controls">
+        <button id="slide-prev-btn" class="nav-btn playground-btn-secondary" style="flex: 1; display: none;">← Previous</button>
+        <button id="slide-next-btn" class="nav-btn start-btn" style="flex: 1; margin-top: 0;">Continue</button>
+      </div>
+    </main>
+
+    <div class="nav-footer" style="display: none;">
+      <a href="02-actions-and-locations.html" class="nav-btn playground-btn-secondary">← Previous Lesson</a>
+      <a href="04-verb-groups.html" class="nav-btn start-btn">Next Lesson: Verb Groups →</a>
+    </div>
+  </div>
+
+  <script id="page-data" type="application/json">{"meta":{"title":"The Particle Connector — N5 Grammar Blueprint","slug":"n5-grammar","lessonId":"the-particle-connector","lessonNumber":3,"lessonCount":12}}</script>
+  <script src="./app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const rowTopic = document.getElementById('row-topic');
+      const rowLocation = document.getElementById('row-location');
+      const rowObject = document.getElementById('row-object');
+      const rowVerb = document.getElementById('row-verb');
+
+      const lblJp = document.getElementById('lbl-jp-output');
+      const lblEn = document.getElementById('lbl-en-output');
+
+      function wireRow(rowEl) {
+        const buttons = Array.from(rowEl.querySelectorAll('.word-block'));
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            updateSentence();
+          });
+        });
+      }
+
+      function updateSentence() {
+        const selTopic = rowTopic.querySelector('.selected');
+        const selLoc = rowLocation.querySelector('.selected');
+        const selObj = rowObject.querySelector('.selected');
+        const selVerb = rowVerb.querySelector('.selected');
+
+        const jpParts = [
+          selTopic.dataset.val,
+          selLoc.dataset.val,
+          selObj.dataset.val,
+          selVerb.dataset.val
+        ];
+
+        const enParts = [
+          selTopic.dataset.en,
+          selVerb.dataset.en,
+          selObj.dataset.en,
+          selLoc.dataset.en
+        ];
+
+        lblJp.textContent = jpParts.join(' ') + '。';
+        lblEn.textContent = enParts.join(' ') + '.';
+      }
+
+      wireRow(rowTopic);
+      wireRow(rowLocation);
+      wireRow(rowObject);
+      wireRow(rowVerb);
+
+      updateSentence();
+    });
+  </script>
+</body>
+</html>

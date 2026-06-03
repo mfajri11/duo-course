@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Verb Form Conjugator — N5 Grammar Blueprint</title>
+  <meta name="description" content="Practice real-time verb grouping and polite conjugation steps using the interactive form builder." />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .conjugator-playground {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .conjugator-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .option-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .conjugator-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .conjugator-btn {
+      appearance: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .conjugator-btn:hover {
+      background: var(--bg-secondary);
+      border-color: var(--border-emphasis);
+    }
+    .conjugator-btn.selected {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .conjugator-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .conjugator-result-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: left;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .result-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .result-value {
+      font-size: clamp(20px, 4vw, 24px);
+      font-weight: 700;
+      color: var(--accent);
+      margin: 2px 0 6px;
+    }
+    .result-explanation {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin: 0;
+    }
+    @media (max-width: 600px) {
+      .conjugator-playground {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page-kind="lesson" data-course-slug="n5-grammar" data-lesson-id="the-verb-form-conjugator">
+  <div class="page-wrapper">
+    <div class="page-tools page-tools-split">
+      <button type="button" class="theme-toggle" id="theme-toggle">Switch to dark</button>
+      <button type="button" class="bookmark-btn" id="bookmark-toggle" aria-pressed="false">Save lesson</button>
+    </div>
+
+    <nav class="nav-header">
+      <a href="index.html" class="nav-back">← Back to course</a>
+      <span class="nav-position">Lesson 6 of 12</span>
+    </nav>
+
+    <div class="progress-container"><div class="progress-bar" style="width: 50%"></div></div>
+    <p class="progress-label">Section 2: Verb Shapes (Conjugations and Politeness)</p>
+
+    <header class="lesson-header">
+      <span class="lesson-number">Lesson 6</span>
+      <h1>The Verb Form Conjugator</h1>
+      <p class="lesson-subtitle">Practice real-time verb grouping and polite conjugation steps using the interactive form builder.</p>
+      <div class="tag-row lesson-tag-row">
+        <span class="tag">5 mins</span>
+        <span class="tag" id="lesson-status-pill">Not completed yet</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="lesson-slides" class="lesson-slides">
+        
+        <!-- Slide 1 -->
+        <div class="slide active" data-slide-index="0">
+          <h2>Interactive Verb Conjugation</h2>
+          <p>Let's practice the mechanics of verb conjugation. Below is an active <strong>Verb Form Conjugator</strong>. Select a root verb on the left and choose a target tense. </p>
+          <p>Watch how the conjugator identifies the verb group and executes the required sound changes dynamically.</p>
+          
+          <div class="playground-box">
+            <div class="conjugator-playground">
+              <!-- Selectors -->
+              <div class="conjugator-controls">
+                <div>
+                  <div class="option-group-title">1. Select Root Verb</div>
+                  <div class="conjugator-options" id="opt-root">
+                    <button type="button" class="conjugator-btn selected" data-verb="たべる" data-group="2" data-stem="たべ">食べる (Eat)</button>
+                    <button type="button" class="conjugator-btn" data-verb="いく" data-group="1" data-stem="いき">行く (Go)</button>
+                    <button type="button" class="conjugator-btn" data-verb="はなす" data-group="1" data-stem="はなし">話す (Speak)</button>
+                    <button type="button" class="conjugator-btn" data-verb="する" data-group="3" data-stem="し">する (Do)</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="option-group-title">2. Select Polite Suffix</div>
+                  <div class="conjugator-options" id="opt-suffix">
+                    <button type="button" class="conjugator-btn selected" data-suffix="ます" data-en="eat / will eat" data-polarity="Positive" data-time="Present">〜ます</button>
+                    <button type="button" class="conjugator-btn" data-suffix="ません" data-en="do not eat" data-polarity="Negative" data-time="Present">〜ません</button>
+                    <button type="button" class="conjugator-btn" data-suffix="ました" data-en="ate" data-polarity="Positive" data-time="Past">〜ました</button>
+                    <button type="button" class="conjugator-btn" data-suffix="ませんでした" data-en="did not eat" data-polarity="Negative" data-time="Past">〜ませんでした</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Display -->
+              <div class="conjugator-display">
+                <div class="playground-visual" style="width: 100%; height: 110px;">
+                  <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Standard circular array graphic matching lesson 9 structures -->
+                    <circle cx="90" cy="45" r="30" stroke="var(--border-default)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    
+                    <!-- Root node -->
+                    <circle cx="45" cy="45" r="14" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.5" />
+                    <text id="svg-root-txt" x="45" y="48" fill="var(--accent-text)" font-family="var(--font-sans)" font-size="8" font-weight="700" text-anchor="middle">たべ</text>
+
+                    <!-- Arrow -->
+                    <path d="M70 45 L110 45 M110 45 L104 41 M110 45 L104 49" stroke="var(--text-tertiary)" stroke-width="1.2"/>
+                    <text id="svg-rule-txt" x="90" y="38" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="7" font-weight="600" text-anchor="middle">Drop る</text>
+
+                    <!-- Ending node -->
+                    <circle cx="135" cy="45" r="14" fill="var(--bg-card)" stroke="var(--teal)" stroke-width="1.5" />
+                    <text id="svg-ending-txt" x="135" y="48" fill="var(--teal)" font-family="var(--font-sans)" font-size="8" font-weight="700" text-anchor="middle">ます</text>
+                  </svg>
+                </div>
+
+                <div class="conjugator-result-card">
+                  <p class="result-label" id="lbl-result-label">Group 2 Ru-verb present positive:</p>
+                  <p class="result-value" id="lbl-result-val">食べます (tabemasu)</p>
+                  <p class="result-explanation" id="lbl-result-exp">Drop final 'る' and add 'ます'.</p>
+                </div>
+              </div>
+            </div>
+            <p class="playground-desc">Calibrate sliders to simulate different verb groups and endings dynamically.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-slide-index="1">
+          <h2>Usage and Form Contexts</h2>
+          <p>Conjugation is not just a mathematical formula; it bridges structural contexts:</p>
+          
+          <div class="comparison-grid">
+            <div class="comparison-card">
+              <h3 class="muted">Plain Form (Dictionary)</h3>
+              <p>Used in informal situations with friends, family, or as modifying clauses inside larger sentences. E.g., 食べる (taberu).</p>
+            </div>
+            <div class="comparison-card comparison-card-accent">
+              <h3>Polite Form (Masu)</h3>
+              <p>Used to show respect to teachers, strangers, or superiors. Standard form for JLPT listening comprehension questions. E.g., 食べます (tabemasu).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-slide-index="2">
+          <h2>Verb Stem (ます-stem) Standard</h2>
+          <p>When you conjugate a verb into the polite <code>ます</code> shape, the part of the verb left over after removing <code>ます</code> is called the **Verb Stem** (or ます-stem).</p>
+          <p>For example, the stem of 食べる (to eat) is <strong>食べ</strong> (tabe), and the stem of 行く (to go) is <strong>行き</strong> (iki). This stem is a crucial building block in N5 Japanese Grammar, as we will see in Section 4 when constructing suggestions and desires!</p>
+          
+          <div class="callout callout-key">
+            <div class="callout-badge key">K</div>
+            <div class="callout-content">
+              <strong>Key Structural Block</strong>
+              <p>Mastering how to isolate the verb stem (by dropping ます) is the key to building advanced functional structures like 〜たいです (want to do) and 〜ましょう (let's do).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Quiz -->
+        <div class="slide self-check-slide" data-slide-type="self-check" data-slide-index="3">
+          <section class="self-check" aria-labelledby="self-check-title">
+            <h2 id="self-check-title" class="self-check-title">Check your understanding</h2>
+            <p class="self-check-note">Answer both questions to mark this lesson complete.</p>
+            
+            <div class="quiz-question" data-question-id="q1">
+              <p class="quiz-prompt">1. How do you form the polite stem (masu-stem) of a Group 2 (Ru-verb) like みる (miru - to see)?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct! For Group 2 verbs, dropping the final る gives you the polite stem (e.g., み is the stem of みる).">Simply drop the final る (ru) ending.</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. Group 1 verbs undergo i-row shifts, but Group 2 verbs simply drop their final る completely.">Shift る to り and add ます.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-question-id="q2">
+              <p class="quiz-prompt">2. What is the polite present negative form of the irregular verb する (to do)?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct. する becomes し (stem) + ません (polite present negative).">しません (shimasen)</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. する is irregular; its stem is し, not すり.">すりません (surimasen)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="slide-nav-controls" id="slide-nav-controls">
+        <button id="slide-prev-btn" class="nav-btn playground-btn-secondary" style="flex: 1; display: none;">← Previous</button>
+        <button id="slide-next-btn" class="nav-btn start-btn" style="flex: 1; margin-top: 0;">Continue</button>
+      </div>
+    </main>
+
+    <div class="nav-footer" style="display: none;">
+      <a href="05-the-polite-masu-bridge.html" class="nav-btn playground-btn-secondary">← Previous Lesson</a>
+      <a href="07-two-adjective-tribes.html" class="nav-btn start-btn">Next Lesson: Two Adjective Tribes →</a>
+    </div>
+  </div>
+
+  <script id="page-data" type="application/json">{"meta":{"title":"The Verb Form Conjugator — N5 Grammar Blueprint","slug":"n5-grammar","lessonId":"the-verb-form-conjugator","lessonNumber":6,"lessonCount":12}}</script>
+  <script src="./app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const optRoot = document.getElementById('opt-root');
+      const optSuffix = document.getElementById('opt-suffix');
+
+      const svgRoot = document.getElementById('svg-root-txt');
+      const svgRule = document.getElementById('svg-rule-txt');
+      const svgEnding = document.getElementById('svg-ending-txt');
+
+      const resLabel = document.getElementById('lbl-result-label');
+      const resVal = document.getElementById('lbl-result-val');
+      const resExp = document.getElementById('lbl-result-exp');
+
+      const ROMAJI_MAP = {
+        "たべる": "taberu", "いく": "iku", "はなす": "hanasu", "する": "suru",
+        "食べます": "tabemasu", "食べません": "tabemasen", "食べました": "tabemashita", "食べませんでした": "tabemasendeshita",
+        "行きます": "ikimasu", "行きません": "ikimasen", "行きました": "ikimashita", "行きませんでした": "ikimasendeshita",
+        "話します": "hanashimasu", "話しません": "hanashimasen", "話しました": "hanashimashita", "話しませんでした": "hanashimasendeshita",
+        "します": "shimasu", "しません": "shimasen", "しました": "shimashita", "しませんでした": "shimasendeshita"
+      };
+
+      function wireConjugatorRow(rowEl) {
+        const buttons = Array.from(rowEl.querySelectorAll('.conjugator-btn'));
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            updateConjugator();
+          });
+        });
+      }
+
+      function updateConjugator() {
+        const selRoot = optRoot.querySelector('.selected');
+        const selSuffix = optSuffix.querySelector('.selected');
+
+        const rootVerb = selRoot.dataset.verb;
+        const group = selRoot.dataset.group;
+        const stem = selRoot.dataset.stem;
+
+        const suffix = selSuffix.dataset.suffix;
+        const suffixEn = selSuffix.dataset.en;
+        const polarity = selSuffix.dataset.polarity;
+        const time = selSuffix.dataset.time;
+
+        // Group specific rules
+        let rule = "";
+        let finalJp = "";
+        let explanation = "";
+
+        if (group === "2") {
+          rule = "Drop る";
+          finalJp = "食べ" + suffix;
+          explanation = "For Group 2 (Ru-verbs), drop the final plain ending 'る' and attach the polite suffix.";
+        } else if (group === "1") {
+          if (rootVerb === "いく") {
+            rule = "ku -> ki";
+            finalJp = "行き" + suffix;
+            explanation = "For Group 1 U-verbs, shift the final 'く' to its corresponding I-row vowel sound 'き' and attach the suffix.";
+          } else {
+            rule = "su -> shi";
+            finalJp = "話し" + suffix;
+            explanation = "For Group 1 U-verbs, shift the final 'す' to its corresponding I-row vowel sound 'し' and attach the suffix.";
+          }
+        } else {
+          rule = "suru -> shi";
+          finalJp = "し" + suffix;
+          explanation = "する is a Group 3 irregular verb; its core stem shifts completely to 'し' before attaching suffixes.";
+        }
+
+        // Update SVG
+        svgRoot.textContent = stem;
+        svgRule.textContent = rule;
+        svgEnding.textContent = suffix;
+
+        // Update Card
+        resLabel.textContent = `Group ${group} Verb - ${time} ${polarity}:`;
+        resVal.textContent = `${finalJp} (${ROMAJI_MAP[finalJp] || ''})`;
+        resExp.textContent = explanation;
+      }
+
+      wireConjugatorRow(optRoot);
+      wireConjugatorRow(optSuffix);
+
+      updateConjugator();
+    });
+  </script>
+</body>
+</html>

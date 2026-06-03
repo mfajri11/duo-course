@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adjective Conjugations — N5 Grammar Blueprint</title>
+  <meta name="description" content="Conjugate い-adjectives and な-adjectives across present, past, and negative forms." />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page-kind="lesson" data-course-slug="n5-grammar" data-lesson-id="adjective-conjugations">
+  <div class="page-wrapper">
+    <div class="page-tools page-tools-split">
+      <button type="button" class="theme-toggle" id="theme-toggle">Switch to dark</button>
+      <button type="button" class="bookmark-btn" id="bookmark-toggle" aria-pressed="false">Save lesson</button>
+    </div>
+
+    <nav class="nav-header">
+      <a href="index.html" class="nav-back">← Back to course</a>
+      <span class="nav-position">Lesson 8 of 12</span>
+    </nav>
+
+    <div class="progress-container"><div class="progress-bar" style="width: 66%"></div></div>
+    <p class="progress-label">Section 3: Modifying Nouns (I-Adjectives vs. Na-Adjectives)</p>
+
+    <header class="lesson-header">
+      <span class="lesson-number">Lesson 8</span>
+      <h1>Adjective Conjugations</h1>
+      <p class="lesson-subtitle">Conjugate い-adjectives and な-adjectives across present, past, and negative forms.</p>
+      <div class="tag-row lesson-tag-row">
+        <span class="tag">5 mins</span>
+        <span class="tag" id="lesson-status-pill">Not completed yet</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="lesson-slides" class="lesson-slides">
+        
+        <!-- Slide 1 -->
+        <div class="slide active" data-slide-index="0">
+          <h2>I-Adjective Inflections</h2>
+          <p>Unlike English adjectives which never change shape, Japanese い-adjectives conjugate directly by modifying their stems. The fundamental rule is: **always drop the final い first**, then append your target tense ending:</p>
+          
+          <div class="diagram-frame">
+            <svg width="320" height="130" viewBox="0 0 320 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Grid Background -->
+              <rect x="15" y="15" width="290" height="100" rx="6" stroke="var(--border-default)" fill="var(--bg-secondary)"/>
+              
+              <!-- Root cold -->
+              <rect x="30" y="30" width="80" height="24" rx="4" stroke="var(--border-emphasis)" fill="var(--bg-card)"/>
+              <text x="70" y="45" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="10" font-weight="600" text-anchor="middle">寒い (samui)</text>
+
+              <path d="M120 42 L150 42 M150 42 L144 38 M150 42 L144 46" stroke="var(--accent)" stroke-width="1.2"/>
+              
+              <!-- Conjugated shapes -->
+              <rect x="160" y="30" width="130" height="24" rx="4" stroke="var(--accent)" fill="var(--bg-card)"/>
+              <text x="225" y="45" fill="var(--accent-text)" font-family="var(--font-sans)" font-size="9" font-weight="600" text-anchor="middle">寒 + くない = 寒くない</text>
+              <text x="225" y="60" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="7" font-weight="500" text-anchor="middle">(Present Negative)</text>
+
+              <rect x="160" y="75" width="130" height="24" rx="4" stroke="var(--teal)" fill="var(--bg-card)"/>
+              <text x="225" y="90" fill="var(--teal)" font-family="var(--font-sans)" font-size="9" font-weight="600" text-anchor="middle">寒 + かった = 寒かった</text>
+              <text x="225" y="105" fill="var(--text-tertiary)" font-family="var(--font-mono)" font-size="7" font-weight="500" text-anchor="middle">(Past Positive)</text>
+            </svg>
+            <p class="diagram-caption">Dynamic い-adjective stem shifts: Drop the final い and attach the tense block.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-slide-index="1">
+          <h2>Na-Adjective Copula Shapes</h2>
+          <p>Because な-adjectives behave grammatically like nouns, their conjugations do not modify the adjective stem itself. Instead, you conjugate the ending **copula** (です/でした/じゃない) that follows them:</p>
+          
+          <div class="comparison-grid">
+            <div class="comparison-card">
+              <h3>Present Positive</h3>
+              <p>Ending: <strong>です (desu)</strong></p>
+              <p class="muted">しずかです (Quiet)</p>
+            </div>
+            <div class="comparison-card">
+              <h3>Present Negative</h3>
+              <p>Ending: <strong>じゃない (janai)</strong></p>
+              <p class="muted">しずかじゃない (Not quiet)</p>
+            </div>
+            <div class="comparison-card">
+              <h3>Past Positive</h3>
+              <p>Ending: <strong>でした (deshita)</strong></p>
+              <p class="muted">しずかでした (Was quiet)</p>
+            </div>
+            <div class="comparison-card">
+              <h3>Past Negative</h3>
+              <p>Ending: <strong>じゃなかった (janakatta)</strong></p>
+              <p class="muted">しずかじゃなかった (Was not quiet)</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-slide-index="2">
+          <h2>The Irregular Adjective: いい</h2>
+          <p>Japanese contains exactly one irregular adjective: <strong>いい (ii - good)</strong>. Although its dictionary form is written and pronounced <em>ii</em>, all of its grammatical conjugations are built on its historical root form, <strong>よい (yoi)</strong>.</p>
+          <p>To conjugate, drop the final <code>い</code> from <code>よい</code> and attach the regular い-adjective suffixes. Memorize these four standard shapes:</p>
+          <ul>
+            <li>Present Positive: <strong>いい</strong> (good)</li>
+            <li>Present Negative: よ + くない = <strong>よくない</strong> (not good)</li>
+            <li>Past Positive: よ + かった = <strong>よかった</strong> (was good / thank goodness!)</li>
+            <li>Past Negative: よ + くなかった = <strong>よくなかった</strong> (was not good)</li>
+          </ul>
+          
+          <div class="callout callout-warn">
+            <div class="callout-badge warn">!</div>
+            <div class="callout-content">
+              <strong>JLPT N5 Trap</strong>
+              <p>Never write 'いくない' or 'いかった' on the N5 exam; these are common native mistakes and are completely grammatically incorrect. All inflections must use the よい stem.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Quiz -->
+        <div class="slide self-check-slide" data-slide-type="self-check" data-slide-index="3">
+          <section class="self-check" aria-labelledby="self-check-title">
+            <h2 id="self-check-title" class="self-check-title">Check your understanding</h2>
+            <p class="self-check-note">Answer both questions to mark this lesson complete.</p>
+            
+            <div class="quiz-question" data-question-id="q1">
+              <p class="quiz-prompt">1. How do you conjugate the い-adjective さむい (samui - cold) into the past positive form?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct. い-adjectives conjugate tenses by dropping their final い and attaching かった (past) or くない (negative).">Drop the final い and add かった, forming さむかった (samukatta).</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. Adding でした directly to a plain adjective (e.g., さむいでひ) is grammatically incorrect in classic Japanese structures, although 'さむかったです' is used politely.">Add でした directly to form さむいです。</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-question-id="q2">
+              <p class="quiz-prompt">2. What is the plain present negative form of the な-adjective しずか (shizuka - quiet)?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct. Na-adjectives behave like nouns, using じゃない (present negative) or じゃありません (polite negative).">しずかじゃない (shizuka janai)</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. 'しずかくない' attempts to apply い-adjective rules to a な-adjective, which is incorrect.">しずかくない (shizukakunai)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="slide-nav-controls" id="slide-nav-controls">
+        <button id="slide-prev-btn" class="nav-btn playground-btn-secondary" style="flex: 1; display: none;">← Previous</button>
+        <button id="slide-next-btn" class="nav-btn start-btn" style="flex: 1; margin-top: 0;">Continue</button>
+      </div>
+    </main>
+
+    <div class="nav-footer" style="display: none;">
+      <a href="07-two-adjective-tribes.html" class="nav-btn playground-btn-secondary">← Previous Lesson</a>
+      <a href="09-the-adjective-modulator.html" class="nav-btn start-btn">Next Lesson: The Adjective Modulator →</a>
+    </div>
+  </div>
+
+  <script id="page-data" type="application/json">{"meta":{"title":"Adjective Conjugations — N5 Grammar Blueprint","slug":"n5-grammar","lessonId":"adjective-conjugations","lessonNumber":8,"lessonCount":12}}</script>
+  <script src="./app.js"></script>
+</body>
+</html>

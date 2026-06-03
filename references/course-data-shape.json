@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "title": "Vector Spaces",
+    "slug": "vector-spaces",
+    "language": "en",
+    "courseTopic": "vector spaces",
+    "estimatedMinutes": 72,
+    "generatedDisclosure": "This course was generated from your topic, background, and learning goal.",
+    "scope": "A beginner-friendly introduction focused on intuition, geometry, and early algebraic structure.",
+    "learnerProfile": {
+      "background": "Comfortable with algebra and basic matrices",
+      "goal": "Build intuition for linear algebra in machine learning",
+      "level": "beginner to early intermediate"
+    },
+    "courseAngle": {
+      "title": "Intuition-first foundations",
+      "summary": "Build geometric intuition first, then layer in formal language.",
+      "scope": "Foundational understanding, not proof-heavy theory",
+      "tone": "approachable but serious"
+    }
+  },
+  "brief": {
+    "forWhom": "Learners who know algebra but are new to vector spaces",
+    "whatYouWillLearn": [
+      "How vectors, spaces, span, and basis fit together",
+      "How to read vector-space ideas geometrically and algebraically"
+    ],
+    "whatThisCourseIsNot": [
+      "A proof-heavy abstract algebra course"
+    ]
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "Thinking in vectors",
+      "description": "Build the core geometric intuition behind vectors and combinations.",
+      "intro": "This Section turns vectors from arrows and coordinates into a mental model for direction, scaling, and combination.",
+      "estimatedMinutes": 18,
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "slug": "what-a-vector-is-really-carrying",
+          "page": "01-what-a-vector-is-really-carrying.html",
+          "title": "What a vector is really carrying",
+          "estimatedMinutes": 5,
+          "summary": "A vector represents magnitude and direction, not a fixed location.",
+          "keywords": [
+            "vector",
+            "magnitude",
+            "direction",
+            "point vs vector"
+          ],
+          "blocks": [
+            {
+              "type": "concept",
+              "heading": "Core idea",
+              "content": "A vector captures movement or change. You can slide it around without changing what vector it is."
+            },
+            {
+              "type": "analogy",
+              "heading": "Intuition",
+              "content": "Think of a vector like an instruction: go 3 steps right and 2 steps up. The instruction matters more than where you start."
+            },
+            {
+              "type": "visual-markup",
+              "heading": "Point versus vector",
+              "markup": "<div class='comparison-grid'><div class='comparison-card'><h3>Point</h3><p>A location.</p></div><div class='comparison-card comparison-card-accent'><h3>Vector</h3><p>A direction-and-size instruction.</p></div></div>",
+              "caption": "The same arrow can move around the plane without becoming a different vector."
+            },
+            {
+              "type": "timeline",
+              "heading": "How the idea matures",
+              "items": [
+                {
+                  "label": "Start",
+                  "title": "Arrow on a plane",
+                  "body": "You first notice direction and length."
+                },
+                {
+                  "label": "Next",
+                  "title": "Displacement",
+                  "body": "The starting position becomes less important than the movement."
+                },
+                {
+                  "label": "Then",
+                  "title": "Abstract object",
+                  "body": "You treat vectors as objects that can be added and scaled."
+                }
+              ]
+            },
+            {
+              "type": "recap",
+              "heading": "Key takeaway",
+              "content": "A vector is about displacement or direction, not where the arrow is drawn."
+            }
+          ],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "What stays the same when you slide a vector to a new starting point?",
+                "options": [
+                  {
+                    "text": "Its direction and magnitude",
+                    "correct": true,
+                    "feedback": "Correct. A vector is defined by direction and magnitude, not by a fixed location."
+                  },
+                  {
+                    "text": "Its starting location",
+                    "correct": false,
+                    "feedback": "Not quite. The starting location can change without changing the vector."
+                  },
+                  {
+                    "text": "Its coordinate grid",
+                    "correct": false,
+                    "feedback": "Not quite. The grid is just a reference frame."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "Which description best matches a vector?",
+                "options": [
+                  {
+                    "text": "A fixed point on the plane",
+                    "correct": false,
+                    "feedback": "Not quite. That describes a point, not a vector."
+                  },
+                  {
+                    "text": "A direction-and-size instruction",
+                    "correct": true,
+                    "feedback": "Correct. That is the right intuition for this stage of the course."
+                  },
+                  {
+                    "text": "Any equation with two variables",
+                    "correct": false,
+                    "feedback": "Not quite. Equations can describe vectors, but they are not vectors by definition."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "wrapUp": {
+    "title": "What you now know",
+    "summary": "You now have a working map of the main ideas behind vector spaces.",
+    "nextTopics": [
+      "Linear transformations",
+      "Eigenvectors and eigenvalues",
+      "Orthogonality and projections"
+    ],
+    "references": [
+      {
+        "label": "Introduction to Linear Algebra by Gilbert Strang",
+        "kind": "book"
+      },
+      {
+        "label": "Essence of Linear Algebra by 3Blue1Brown",
+        "kind": "video series"
+      }
+    ]
+  }
+}

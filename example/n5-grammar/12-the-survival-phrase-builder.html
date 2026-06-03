@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Survival Phrase Builder — N5 Grammar Blueprint</title>
+  <meta name="description" content="Assemble complete requests, suggestions, and desires interactively and complete your N5 Noun/Verb certification." />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .builder-playground {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .builder-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .option-group-title {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+    .builder-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .builder-btn {
+      appearance: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .builder-btn:hover {
+      background: var(--bg-secondary);
+      border-color: var(--border-emphasis);
+    }
+    .builder-btn.selected {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .builder-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .builder-result-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: left;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .result-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .result-value {
+      font-size: clamp(20px, 4vw, 24px);
+      font-weight: 700;
+      color: var(--accent);
+      margin: 2px 0 6px;
+    }
+    .result-translation {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--teal);
+      margin: 0;
+    }
+    .result-explanation {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-style: italic;
+      margin: 4px 0 0;
+    }
+    @media (max-width: 600px) {
+      .builder-playground {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page-kind="lesson" data-course-slug="n5-grammar" data-lesson-id="the-survival-phrase-builder">
+  <div class="page-wrapper">
+    <div class="page-tools page-tools-split">
+      <button type="button" class="theme-toggle" id="theme-toggle">Switch to dark</button>
+      <button type="button" class="bookmark-btn" id="bookmark-toggle" aria-pressed="false">Save lesson</button>
+    </div>
+
+    <nav class="nav-header">
+      <a href="index.html" class="nav-back">← Back to course</a>
+      <span class="nav-position">Lesson 12 of 12</span>
+    </nav>
+
+    <div class="progress-container"><div class="progress-bar" style="width: 100%"></div></div>
+    <p class="progress-label">Section 4: Survival Grammar (Requests and Desires)</p>
+
+    <header class="lesson-header">
+      <span class="lesson-number">Lesson 12</span>
+      <h1>The Survival Phrase Builder</h1>
+      <p class="lesson-subtitle">Assemble complete requests, suggestions, and desires interactively and complete your N5 Noun/Verb certification.</p>
+      <div class="tag-row lesson-tag-row">
+        <span class="tag">5 mins</span>
+        <span class="tag" id="lesson-status-pill">Not completed yet</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="lesson-slides" class="lesson-slides">
+        
+        <!-- Slide 1 -->
+        <div class="slide active" data-slide-index="0">
+          <h2>Interactive Phrase Builder</h2>
+          <p>Let's synthesize everything we have learned about verbs and suffix attachments. Below is the <strong>Survival Phrase Builder</strong>. Select a root verb on the left and choose a target grammar pattern.</p>
+          <p>Watch how the builder conjugating process shifts based on whether the suffix requires a <strong>Te-form</strong> or a <strong>Polite Stem</strong>:</p>
+          
+          <div class="playground-box">
+            <div class="builder-playground">
+              <!-- Selectors -->
+              <div class="builder-controls">
+                <div>
+                  <div class="option-group-title">1. Select Root Verb</div>
+                  <div class="builder-options" id="opt-root">
+                    <button type="button" class="builder-btn selected" data-verb="たべる" data-stem="たべ" data-te="食べて" data-meaning="eat">食べる (Eat)</button>
+                    <button type="button" class="builder-btn" data-verb="いく" data-stem="いき" data-te="行って" data-meaning="go">行く (Go)</button>
+                    <button type="button" class="builder-btn" data-verb="はなす" data-stem="はなし" data-te="話して" data-meaning="speak">話す (Speak)</button>
+                    <button type="button" class="builder-btn" data-verb="くる" data-stem="き" data-te="きて" data-meaning="come">来る (Come)</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="option-group-title">2. Select Grammar Suffix</div>
+                  <div class="builder-options" id="opt-suffix">
+                    <button type="button" class="builder-btn selected" data-suffix="てください" data-base="te" data-label="Polite Request">〜てください</button>
+                    <button type="button" class="builder-btn" data-suffix="たいです" data-base="stem" data-label="Personal Desire">〜たいです</button>
+                    <button type="button" class="builder-btn" data-suffix="ましょう" data-base="stem" data-label="Polite Suggestion">〜ましょう</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Display -->
+              <div class="builder-display">
+                <div class="playground-visual" style="width: 100%; height: 110px;">
+                  <svg width="200" height="90" viewBox="0 0 200 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Base horizontal sequence -->
+                    <circle cx="40" cy="45" r="14" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.5" />
+                    <text id="svg-root-txt" x="40" y="48" fill="var(--accent-text)" font-family="var(--font-sans)" font-size="7" font-weight="700" text-anchor="middle">たべる</text>
+
+                    <!-- Arrow 1 -->
+                    <path d="M58 45 L82 45" stroke="var(--text-tertiary)" stroke-width="1.2"/>
+                    <path d="M82 45 L78 41 M82 45 L78 49" stroke="var(--text-tertiary)" stroke-width="1.2"/>
+
+                    <!-- Intermediate circle -->
+                    <circle cx="100" cy="45" r="14" fill="var(--bg-card)" stroke="var(--border-emphasis)" stroke-width="1.5" />
+                    <text id="svg-inter-txt" x="100" y="48" fill="var(--text-primary)" font-family="var(--font-sans)" font-size="7" font-weight="700" text-anchor="middle">食べて</text>
+
+                    <!-- Arrow 2 -->
+                    <path d="M118 45 L142 45" stroke="var(--text-tertiary)" stroke-width="1.2"/>
+                    <path d="M142 45 L138 41 M142 45 L138 49" stroke="var(--text-tertiary)" stroke-width="1.2"/>
+
+                    <!-- Suffix circle -->
+                    <circle cx="160" cy="45" r="14" fill="var(--bg-card)" stroke="var(--teal)" stroke-width="1.5" />
+                    <text id="svg-suffix-txt" x="160" y="48" fill="var(--teal)" font-family="var(--font-sans)" font-size="6" font-weight="700" text-anchor="middle">ください</text>
+                  </svg>
+                </div>
+
+                <div class="builder-result-card">
+                  <p class="result-label" id="lbl-result-label">Polite Request (Te-form + ください):</p>
+                  <p class="result-value" id="lbl-result-val">食べてください (tabete kudasai)</p>
+                  <p class="result-translation" id="lbl-result-trans">"Please eat."</p>
+                  <p class="result-explanation" id="lbl-result-exp">Group 2 verbs conjugate to Te-form by dropping る and appending て, then attaching ください.</p>
+                </div>
+              </div>
+            </div>
+            <p class="playground-desc">Interact with the controls to explore how different verbal components link together.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-slide-index="1">
+          <h2>Suffix Attachment Architecture</h2>
+          <p>Recall the strict division in Japanese suffix geometry. Combining endings incorrectly is the most common reason for losing marks on the N5 exam. Remember this solid structural ruleset:</p>
+          
+          <div class="comparison-grid">
+            <div class="comparison-card">
+              <h3>Te-Form Base</h3>
+              <p>For requests: <code>[Te-Form] + ください</code></p>
+              <ul>
+                <li>たべる -> <strong>食べてください</strong></li>
+                <li>いく -> <strong>行ってください</strong></li>
+                <li>くる -> <strong>てください</strong></li>
+              </ul>
+            </div>
+            <div class="comparison-card comparison-card-accent">
+              <h3>ます-Stem Base</h3>
+              <p>For desires: <code>[Stem] + たいです</code></p>
+              <p>For suggestions: <code>[Stem] + ましょう</code></p>
+              <ul>
+                <li>たべる -> <strong>たべたいです</strong> / <strong>たべましょう</strong></li>
+                <li>いく -> <strong>いきたいです</strong> / <strong>いきましょう</strong></li>
+                <li>くる -> <strong>きたいです</strong> / <strong>きましょう</strong></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-slide-index="2">
+          <h2>Congratulations!</h2>
+          <div class="completion-banner">
+            <h3>N5 Japanese Grammar Course Complete</h3>
+            <p>You have finished all 12 lessons of the <strong>N5 Grammar Blueprint</strong>!</p>
+          </div>
+          <p>You have constructed solid grammatical foundations for the JLPT N5 exam, covering:</p>
+          <ol>
+            <li><strong>Sentence Geometry</strong>: Topic wa vs Subject ga, and actions/locations markers.</li>
+            <li><strong>Verb Shapes</strong>: Ru-verbs, U-verbs, and irregulars plain-to-polite structures.</li>
+            <li><strong>Noun Modifiers</strong>: い-adjective and な-adjective inflection branches.</li>
+            <li><strong>Survival Patterns</strong>: Polite requests, desires, and suggestion suffixes.</li>
+          </ol>
+          <p>Prepare for your exam with confidence. Continue review by visiting the bookmarked lessons!</p>
+        </div>
+
+        <!-- Slide 4: Quiz -->
+        <div class="slide self-check-slide" data-slide-type="self-check" data-slide-index="3">
+          <section class="self-check" aria-labelledby="self-check-title">
+            <h2 id="self-check-title" class="self-check-title">Check your understanding</h2>
+            <p class="self-check-note">Answer both questions to mark this lesson complete.</p>
+            
+            <div class="quiz-question" data-question-id="q1">
+              <p class="quiz-prompt">1. Which grammatical shape acts as the base for building BOTH 'want to do' (〜たい) and 'let's do' (〜ましょう) patterns?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct. Both 〜たい and 〜ましょう attach directly to the verb stem (ます-stem).">The polite ます-stem (the verb form with ます removed).</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. The Te-form is used for requests (〜てください) and progressive states, not desires or suggestions.">The plain て-form (Te-form).</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-question-id="q2">
+              <p class="quiz-prompt">2. What is the polite request to 'please come' using the irregular verb くる (kuru)?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct. The irregular verb くる conjugates to き in its Te-form, creating きてください.">きてください (kite kudasai)</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. くる is irregular and does not conjugate as a regular Group 1 or Group 2 verb.">くりてください (kurite kudasai)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="slide-nav-controls" id="slide-nav-controls">
+        <button id="slide-prev-btn" class="nav-btn playground-btn-secondary" style="flex: 1; display: none;">← Previous</button>
+        <button id="slide-next-btn" class="nav-btn start-btn" style="flex: 1; margin-top: 0;">Continue</button>
+      </div>
+    </main>
+
+    <div class="nav-footer" style="display: none;">
+      <a href="11-desires-and-suggestions.html" class="nav-btn playground-btn-secondary">← Previous Lesson</a>
+      <a href="index.html" class="nav-btn start-btn">Back to Roadmap →</a>
+    </div>
+  </div>
+
+  <script id="page-data" type="application/json">{"meta":{"title":"The Survival Phrase Builder — N5 Grammar Blueprint","slug":"n5-grammar","lessonId":"the-survival-phrase-builder","lessonNumber":12,"lessonCount":12}}</script>
+  <script src="./app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const optRoot = document.getElementById('opt-root');
+      const optSuffix = document.getElementById('opt-suffix');
+
+      const svgRoot = document.getElementById('svg-root-txt');
+      const svgInter = document.getElementById('svg-inter-txt');
+      const svgSuffix = document.getElementById('svg-suffix-txt');
+
+      const resLabel = document.getElementById('lbl-result-label');
+      const resVal = document.getElementById('lbl-result-val');
+      const resTrans = document.getElementById('lbl-result-trans');
+      const resExp = document.getElementById('lbl-result-exp');
+
+      const ROMAJI_MAP = {
+        "食べてください": "tabete kudasai",
+        "食べたいです": "tabetai desu",
+        "食べましょう": "tabemashou",
+        "行ってください": "itte kudasai",
+        "いきたいです": "ikitai desu",
+        "いきましょう": "ikimashou",
+        "話してください": "hanashite kudasai",
+        "話したいです": "hanashitai desu",
+        "話しましょう": "hanashimashou",
+        "きてください": "kite kudasai",
+        "きたいです": "kitai desu",
+        "きましょう": "kimashou"
+      };
+
+      const TRANSLATION_MAP = {
+        "食べてください": "Please eat.",
+        "食べたいです": "I want to eat.",
+        "食べましょう": "Let's eat.",
+        "行ってください": "Please go.",
+        "いきたいです": "I want to go.",
+        "いきましょう": "Let's go.",
+        "話してください": "Please speak.",
+        "話したいです": "I want to speak.",
+        "話しましょう": "Let's speak.",
+        "きてください": "Please come.",
+        "きたいです": "I want to come.",
+        "きましょう": "Let's come."
+      };
+
+      function wireBuilderRow(rowEl) {
+        const buttons = Array.from(rowEl.querySelectorAll('.builder-btn'));
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            updateBuilder();
+          });
+        });
+      }
+
+      function updateBuilder() {
+        const selRoot = optRoot.querySelector('.selected');
+        const selSuffix = optSuffix.querySelector('.selected');
+
+        const rootVerb = selRoot.dataset.verb;
+        const stem = selRoot.dataset.stem;
+        const te = selRoot.dataset.te;
+        const meaning = selRoot.dataset.meaning;
+
+        const suffix = selSuffix.dataset.suffix;
+        const base = selSuffix.dataset.base;
+        const label = selSuffix.dataset.label;
+
+        let interText = "";
+        let finalJp = "";
+        let explanation = "";
+
+        if (base === "te") {
+          interText = te;
+          finalJp = te + "ください";
+          explanation = `The suffix ください attaches to the Te-form shape: "${te}".`;
+        } else {
+          interText = stem;
+          finalJp = (rootVerb === "くる" ? "き" : stem) + suffix;
+          explanation = `The suffix ${suffix} attaches to the polite ます-stem shape: "${rootVerb === 'くる' ? 'き' : stem}".`;
+        }
+
+        // Update SVG text
+        svgRoot.textContent = rootVerb;
+        svgInter.textContent = interText;
+        svgSuffix.textContent = suffix.replace("てください", "ください");
+
+        // Update display text
+        resLabel.textContent = `${label} (${base === 'te' ? 'Te-form' : 'Polite Stem'} Base):`;
+        resVal.textContent = `${finalJp} (${ROMAJI_MAP[finalJp] || ''})`;
+        resTrans.textContent = `"${TRANSLATION_MAP[finalJp] || ''}"`;
+        resExp.textContent = explanation;
+      }
+
+      wireBuilderRow(optRoot);
+      wireBuilderRow(optSuffix);
+
+      updateBuilder();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{COURSE_TITLE}}</title>
+  <meta name="description" content="{{COURSE_DESCRIPTION}}" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page-kind="overview" data-course-slug="{{COURSE_SLUG}}">
+  <div class="page-wrapper">
+    <div class="page-tools">
+      <button type="button" class="theme-toggle" id="theme-toggle">Switch to dark</button>
+    </div>
+
+    <header class="course-hero">
+      <p class="eyebrow">Bite-sized course</p>
+      <h1>{{COURSE_TITLE}}</h1>
+      <p class="course-desc">{{COURSE_SUMMARY}}</p>
+
+      <div class="course-meta tag-row">
+        <span class="tag">{{LESSON_COUNT}} lessons</span>
+        <span class="tag">{{COURSE_TIME}}</span>
+        <span class="tag">{{COURSE_LEVEL}}</span>
+      </div>
+
+      <div class="hero-visual">
+        {{COURSE_THUMBNAIL_SVG}}
+      </div>
+
+      <a href="{{FIRST_LESSON_HREF}}" class="start-btn" id="start-link">Start learning →</a>
+    </header>
+
+    <section class="course-brief-panel">
+      <div class="brief-card">
+        <p class="brief-label">Course angle</p>
+        <p class="brief-value">{{COURSE_ANGLE}}</p>
+      </div>
+      <div class="brief-card">
+        <p class="brief-label">Goal</p>
+        <p class="brief-value">{{COURSE_GOAL}}</p>
+      </div>
+      <div class="brief-card">
+        <p class="brief-label">Scope</p>
+        <p class="brief-value">{{COURSE_SCOPE}}</p>
+      </div>
+    </section>
+
+    <section class="progress-summary-card">
+      <div>
+        <p class="brief-label">Progress</p>
+        <p class="brief-value" id="course-progress-label">0 of {{LESSON_COUNT}} lessons complete</p>
+      </div>
+      <div class="progress-container overview-progress"><div class="progress-bar" id="course-progress-bar" style="width: 0%"></div></div>
+    </section>
+
+    <main>
+      {{SECTION_BLOCKS_HTML}}
+    </main>
+
+    <footer class="course-footer muted-block">
+      <p>{{GENERATED_DISCLOSURE}}</p>
+    </footer>
+  </div>
+
+  <script id="page-data" type="application/json">{{EMBEDDED_PAGE_DATA_JSON}}</script>
+  <script src="./app.js"></script>
+</body>
+</html>

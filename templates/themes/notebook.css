@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Duo Course Notebook Theme Preset
+   ========================================================================== */
+:root {
+  --bg-page: #fbfbf7;
+  --bg-card: #ffffff;
+  --bg-secondary: #f0f4f9;
+  --bg-muted: #fbf9f0;
+  --text-primary: #0a1128;
+  --text-secondary: #3b4e6b;
+  --text-tertiary: #6b7c96;
+  --border-default: rgba(59, 130, 246, 0.15);
+  --border-emphasis: rgba(59, 130, 246, 0.3);
+  --accent: #2563eb;
+  --accent-bg: #eff6ff;
+  --accent-text: #1e40af;
+  --teal: #0d9488;
+  --teal-bg: #f0fdfa;
+  --coral: #ea580c;
+  --coral-bg: #fff7ed;
+  --amber: #d97706;
+  --amber-bg: #fef3c7;
+  --success: #16a34a;
+  --success-bg: #f0fdf4;
+  --error: #dc2626;
+  --error-bg: #fef2f2;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+  --font-sans: "Outfit", "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "Fira Code", "SF Mono", monospace;
+
+  /* Ink-blue lined grid notebook paper design */
+  --bg-pattern: linear-gradient(rgba(59, 130, 246, 0.07) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.07) 1px, transparent 1px);
+  --bg-pattern-size: 20px 20px;
+}
+
+html[data-theme="dark"] {
+  --bg-page: #0b0f19;
+  --bg-card: #131a2c;
+  --bg-secondary: #1e293b;
+  --bg-muted: #111827;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+  --border-default: rgba(59, 130, 246, 0.25);
+  --border-emphasis: rgba(59, 130, 246, 0.45);
+  --accent: #3b82f6;
+  --accent-bg: #1e3a8a;
+  --accent-text: #bfdbfe;
+  --teal: #2dd4bf;
+  --teal-bg: #115e59;
+  --coral: #fb923c;
+  --coral-bg: #7c2d12;
+  --amber: #fbbf24;
+  --amber-bg: #78350f;
+  --success: #4ade80;
+  --success-bg: #064e3b;
+  --error: #f87171;
+  --error-bg: #7f1d1d;
+
+  --bg-pattern: linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+  --bg-pattern-size: 20px 20px;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --bg-page: #0b0f19;
+    --bg-card: #131a2c;
+    --bg-secondary: #1e293b;
+    --bg-muted: #111827;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-tertiary: #64748b;
+    --border-default: rgba(59, 130, 246, 0.25);
+    --border-emphasis: rgba(59, 130, 246, 0.45);
+    --accent: #3b82f6;
+    --accent-bg: #1e3a8a;
+    --accent-text: #bfdbfe;
+    --teal: #2dd4bf;
+    --teal-bg: #115e59;
+    --coral: #fb923c;
+    --coral-bg: #7c2d12;
+    --amber: #fbbf24;
+    --amber-bg: #78350f;
+    --success: #4ade80;
+    --success-bg: #064e3b;
+    --error: #f87171;
+    --error-bg: #7f1d1d;
+
+    --bg-pattern: linear-gradient(rgba(59, 130, 246, 0.08) 1px, transparent 1px),
+                  linear-gradient(90deg, rgba(59, 130, 246, 0.08) 1px, transparent 1px);
+    --bg-pattern-size: 20px 20px;
+  }
+}

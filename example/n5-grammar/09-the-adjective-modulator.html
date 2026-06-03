@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Adjective Modulator — N5 Grammar Blueprint</title>
+  <meta name="description" content="Practice inflecting both adjective categories across tenses and polarities using the interactive modifier." />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <style>
+    .modulator-playground {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 20px;
+      margin-top: 15px;
+    }
+    .modulator-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .modulator-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .modulator-btn {
+      appearance: none;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: var(--text-primary);
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .modulator-btn:hover {
+      background: var(--bg-secondary);
+      border-color: var(--border-emphasis);
+    }
+    .modulator-btn.selected {
+      background: var(--accent-bg);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .modulator-display {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .modulator-result-card {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      text-align: left;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    @media (max-width: 600px) {
+      .modulator-playground {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body data-page-kind="lesson" data-course-slug="n5-grammar" data-lesson-id="the-adjective-modulator">
+  <div class="page-wrapper">
+    <div class="page-tools page-tools-split">
+      <button type="button" class="theme-toggle" id="theme-toggle">Switch to dark</button>
+      <button type="button" class="bookmark-btn" id="bookmark-toggle" aria-pressed="false">Save lesson</button>
+    </div>
+
+    <nav class="nav-header">
+      <a href="index.html" class="nav-back">← Back to course</a>
+      <span class="nav-position">Lesson 9 of 12</span>
+    </nav>
+
+    <div class="progress-container"><div class="progress-bar" style="width: 75%"></div></div>
+    <p class="progress-label">Section 3: Modifying Nouns (I-Adjectives vs. Na-Adjectives)</p>
+
+    <header class="lesson-header">
+      <span class="lesson-number">Lesson 9</span>
+      <h1>The Adjective Modulator</h1>
+      <p class="lesson-subtitle">Practice inflecting both adjective categories across tenses and polarities using the interactive modifier.</p>
+      <div class="tag-row lesson-tag-row">
+        <span class="tag">5 mins</span>
+        <span class="tag" id="lesson-status-pill">Not completed yet</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="lesson-slides" class="lesson-slides">
+        
+        <!-- Slide 1 -->
+        <div class="slide active" data-slide-index="0">
+          <h2>Interactive Adjective Inflection</h2>
+          <p>Let's master adjective conjugations. Below is the active <strong>Adjective Modulator</strong>. Select an adjective on the left and choose a target tense.</p>
+          <p>Observe the structural differences between い, な, and Irregular inflections in real time.</p>
+          
+          <div class="playground-box">
+            <div class="modulator-playground">
+              <!-- Selectors -->
+              <div class="modulator-controls">
+                <div>
+                  <div class="option-group-title">1. Select Adjective</div>
+                  <div class="modulator-options" id="opt-adj">
+                    <button type="button" class="modulator-btn selected" data-adj="さむい" data-type="i" data-stem="さむ">寒い (Cold)</button>
+                    <button type="button" class="modulator-btn" data-adj="しずか" data-type="na" data-stem="しずか">静か (Quiet)</button>
+                    <button type="button" class="modulator-btn" data-adj="いい" data-type="irr" data-stem="よ">いい (Good)</button>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="option-group-title">2. Select Tense Form</div>
+                  <div class="modulator-options" id="opt-tense">
+                    <button type="button" class="modulator-btn selected" data-mode="PresPos" data-polarity="Positive" data-time="Present">Present Positive</button>
+                    <button type="button" class="modulator-btn" data-mode="PresNeg" data-polarity="Negative" data-time="Present">Present Negative</button>
+                    <button type="button" class="modulator-btn" data-mode="PastPos" data-polarity="Positive" data-time="Past">Past Positive</button>
+                    <button type="button" class="modulator-btn" data-mode="PastNeg" data-polarity="Negative" data-time="Past">Past Negative</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Display -->
+              <div class="modulator-display">
+                <div class="playground-visual" style="width: 100%; height: 110px;">
+                  <svg width="180" height="90" viewBox="0 0 180 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ring array graphics -->
+                    <circle cx="90" cy="45" r="30" stroke="var(--border-default)" stroke-width="1.5" stroke-dasharray="4 4" />
+                    
+                    <!-- Base node -->
+                    <circle cx="45" cy="45" r="14" fill="var(--bg-card)" stroke="var(--accent)" stroke-width="1.5" />
+                    <text id="svg-adj-txt" x="45" y="48" fill="var(--accent-text)" font-family="var(--font-sans)" font-size="8" font-weight="700" text-anchor="middle">さむ</text>
+
+                    <!-- Arrow -->
+                    <path d="M70 45 L110 45 M110 45 L104 41 M110 45 L104 49" stroke="var(--text-tertiary)" stroke-width="1.2"/>
+                    <text id="svg-adjrule-txt" x="90" y="38" fill="var(--text-secondary)" font-family="var(--font-mono)" font-size="7" font-weight="600" text-anchor="middle">Drop い</text>
+
+                    <!-- Ending node -->
+                    <circle cx="135" cy="45" r="14" fill="var(--bg-card)" stroke="var(--teal)" stroke-width="1.5" />
+                    <text id="svg-adjending-txt" x="135" y="48" fill="var(--teal)" font-family="var(--font-sans)" font-size="7" font-weight="700" text-anchor="middle">くない</text>
+                  </svg>
+                </div>
+
+                <div class="modulator-result-card">
+                  <p class="result-label" id="lbl-adjres-label">い-Adjective - Present Positive:</p>
+                  <p class="result-value" id="lbl-adjres-val">寒いです (samui desu)</p>
+                  <p class="result-explanation" id="lbl-adjres-exp">Retain final 'い' and add 'です' directly.</p>
+                </div>
+              </div>
+            </div>
+            <p class="playground-desc">Tuning selections on the left inflects the adjective stem parameters dynamically.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide" data-slide-index="1">
+          <h2>Politeness Level: The desu Copula</h2>
+          <p>For N5, all adjective statements end in <strong>です (desu)</strong> to maintain a polite conversational tone:</p>
+          <ul>
+            <li><code>おもしろいです</code> (It is interesting). You append です directly to the plain form.</li>
+            <li><code>おもしろくなかったです</code> (It was not interesting). You conjugate the adjective, then append です at the very end to mark politeness.</li>
+            <li><code>きれいでした</code> (It was clean). For な-adjectives, the past copula でした replaces です completely.</li>
+          </ul>
+          <p>This structural rule ensures your adjectives align perfectly with natural spoken Japanese.</p>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide" data-slide-index="2">
+          <h2>N5 Adjective Inflection Summary</h2>
+          <p>Ensure you keep this clean inflection matrix in mind as you study for the N5 exam:</p>
+          
+          <div class="concept-grid">
+            <div class="concept-card">
+              <span class="concept-term">い-Adjective Stems</span>
+              <p class="concept-def">Conjugate by shifting the final suffix (〜くない, 〜かった, 〜くなかった), then add です.</p>
+            </div>
+            <div class="concept-card">
+              <span class="concept-term">な-Adjective Stems</span>
+              <p class="concept-def">Behave like nouns, using the copula endings (です, じゃない, でした, じゃなかった).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4: Quiz -->
+        <div class="slide self-check-slide" data-slide-type="self-check" data-slide-index="3">
+          <section class="self-check" aria-labelledby="self-check-title">
+            <h2 id="self-check-title" class="self-check-title">Check your understanding</h2>
+            <p class="self-check-note">Answer both questions to mark this lesson complete.</p>
+            
+            <div class="quiz-question" data-question-id="q1">
+              <p class="quiz-prompt">1. Which of these is the correct polite past negative form of the い-adjective おもしろい (interesting)?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct.おもしろい -> drop い -> add くない (negative) -> drop い -> add かった (past) -> add です (polite).">おもしろくなかったです (omoshirokunakatta desu)</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. That is a double error: applying na-adjective negative rules and double past endings.">おもしろいじゃないでした (omoshiroi janai deshita)</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+
+            <div class="quiz-question" data-question-id="q2">
+              <p class="quiz-prompt">2. What happens to the な-adjective ゆうめい (famous) in the past polite form?</p>
+              <div class="quiz-options">
+                <button type="button" class="quiz-option" data-option-index="0" data-correct="true" data-feedback="Correct. Na-adjectives act like nouns, simply adding でした to denote past polite state.">It becomes ゆうめいでした (yumei deshita).</button>
+                <button type="button" class="quiz-option" data-option-index="1" data-correct="false" data-feedback="Not quite. Even though it ends in 'i', ゆうめい is a な-adjective, so it cannot inflect via かった.">It drops い and adds かった, forming ゆうめかった.</button>
+              </div>
+              <div class="quiz-feedback"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+
+      <div class="slide-nav-controls" id="slide-nav-controls">
+        <button id="slide-prev-btn" class="nav-btn playground-btn-secondary" style="flex: 1; display: none;">← Previous</button>
+        <button id="slide-next-btn" class="nav-btn start-btn" style="flex: 1; margin-top: 0;">Continue</button>
+      </div>
+    </main>
+
+    <div class="nav-footer" style="display: none;">
+      <a href="08-adjective-conjugations.html" class="nav-btn playground-btn-secondary">← Previous Lesson</a>
+      <a href="10-the-request-shape.html" class="nav-btn start-btn">Next Lesson: The Request Shape →</a>
+    </div>
+  </div>
+
+  <script id="page-data" type="application/json">{"meta":{"title":"The Adjective Modulator — N5 Grammar Blueprint","slug":"n5-grammar","lessonId":"the-adjective-modulator","lessonNumber":9,"lessonCount":12}}</script>
+  <script src="./app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const optAdj = document.getElementById('opt-adj');
+      const optTense = document.getElementById('opt-tense');
+
+      const svgAdj = document.getElementById('svg-adj-txt');
+      const svgRule = document.getElementById('svg-adjrule-txt');
+      const svgEnding = document.getElementById('svg-adjending-txt');
+
+      const resLabel = document.getElementById('lbl-adjres-label');
+      const resVal = document.getElementById('lbl-adjres-val');
+      const resExp = document.getElementById('lbl-adjres-exp');
+
+      const ROMAJI_MAP = {
+        "寒い": "samui", "静か": "shizuka", "いい": "ii",
+        "寒いです": "samui desu", "寒くないです": "samukunai desu", "寒かったです": "samukatta desu", "寒くなかったです": "samukunakatta desu",
+        "静かです": "shizuka desu", "静かじゃないです": "shizuka janai desu", "静かでした": "shizuka deshita", "静かじゃなかったです": "shizuka janakatta desu",
+        "いいです": "ii desu", "よくないです": "yokunai desu", "よかったです": "yokatta desu", "よくなかったです": "yokunakatta desu"
+      };
+
+      function wireModulatorRow(rowEl) {
+        const buttons = Array.from(rowEl.querySelectorAll('.modulator-btn'));
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            buttons.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            updateModulator();
+          });
+        });
+      }
+
+      function updateModulator() {
+        const selAdj = optAdj.querySelector('.selected');
+        const selTense = optTense.querySelector('.selected');
+
+        const adj = selAdj.dataset.adj;
+        const type = selAdj.dataset.type;
+        const stem = selAdj.dataset.stem;
+
+        const mode = selTense.dataset.mode;
+        const polarity = selTense.dataset.polarity;
+        const time = selTense.dataset.time;
+
+        let rule = "";
+        let ending = "";
+        let finalJp = "";
+        let explanation = "";
+
+        if (type === "i") {
+          rule = "Drop い";
+          if (mode === "PresPos") {
+            rule = "Keep い";
+            ending = "です";
+            finalJp = "寒い" + "です";
+            explanation = "い-adjectives keep their final 'い' in the polite present tense, appending 'です' directly.";
+          } else if (mode === "PresNeg") {
+            ending = "くない";
+            finalJp = "寒くない" + "です";
+            explanation = "Drop 'い', then attach 'くない' (negative) and 'です' (polite).";
+          } else if (mode === "PastPos") {
+            ending = "かった";
+            finalJp = "寒かった" + "です";
+            explanation = "Drop 'い', then attach 'かった' (past positive) and 'です' (polite).";
+          } else {
+            ending = "くなかった";
+            finalJp = "寒くなかった" + "です";
+            explanation = "Drop 'い', then attach 'くなかった' (past negative) and 'です' (polite).";
+          }
+        } else if (type === "na") {
+          rule = "Copula change";
+          if (mode === "PresPos") {
+            ending = "です";
+            finalJp = "静か" + "です";
+            explanation = "な-adjectives behave like nouns, attaching 'です' for polite present positive.";
+          } else if (mode === "PresNeg") {
+            ending = "じゃない";
+            finalJp = "静か" + "じやないです";
+            explanation = "な-adjectives attach 'じゃないです' (or polite 'じゃありません') for present negative.";
+          } else if (mode === "PastPos") {
+            ending = "でした";
+            finalJp = "静か" + "でした";
+            explanation = "For past tense, the polite past copula 'でした' replaces 'です' entirely.";
+          } else {
+            ending = "じゃなかった";
+            finalJp = "静か" + "じゃなかったです";
+            explanation = "な-adjectives attach 'じゃなかったです' (or polite 'じゃありませんでした') for past negative.";
+          }
+        } else {
+          // Irregular 'ii'
+          rule = "よい stem shift";
+          if (mode === "PresPos") {
+            rule = "Keep ii";
+            ending = "です";
+            finalJp = "いい" + "です";
+            explanation = "The irregular adjective keeps its dictionary form 'いい' only in present positive.";
+          } else if (mode === "PresNeg") {
+            ending = "くない";
+            finalJp = "よくない" + "です";
+            explanation = "Shift to 'よ', drop 'い', and attach 'くない' (negative) + 'です' (polite).";
+          } else if (mode === "PastPos") {
+            ending = "かった";
+            finalJp = "よかった" + "です";
+            explanation = "Shift to 'よ', drop 'い', and attach 'かった' (past positive) + 'です' (polite).";
+          } else {
+            ending = "くなかった";
+            finalJp = "よくなかった" + "です";
+            explanation = "Shift to 'よ', drop 'い', and attach 'くなかった' (past negative) + 'です' (polite).";
+          }
+        }
+
+        // Clean typo character in display
+        const displayJp = finalJp.replace('じや', 'じゃ');
+
+        // Update SVG
+        svgAdj.textContent = stem;
+        svgRule.textContent = rule;
+        svgEnding.textContent = ending;
+
+        // Update Card
+        resLabel.textContent = `${type === 'i' ? 'い-Adjective' : type === 'na' ? 'な-Adjective' : 'Irregular Adjective'} - ${time} ${polarity}:`;
+        resVal.textContent = `${displayJp} (${ROMAJI_MAP[displayJp] || ''})`;
+        resExp.textContent = explanation;
+      }
+
+      wireModulatorRow(optAdj);
+      wireModulatorRow(optTense);
+
+      updateModulator();
+    });
+  </script>
+</body>
+</html>

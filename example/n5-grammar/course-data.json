@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "title": "N5 Grammar Blueprint: Sentence Geometry, Verbs, Adjectives, and Functional Patterns",
+    "slug": "n5-grammar",
+    "language": "en",
+    "courseTopic": "jlpt n5 japanese grammar",
+    "estimatedMinutes": 60,
+    "generatedDisclosure": "This course was generated from your topic, background, and learning goal.",
+    "scope": "A comprehensive guide to JLPT N5 grammar covering sentence structure particles, verb groups, adjective inflections, and high-frequency request/desire forms.",
+    "learnerProfile": {
+      "background": "Knows Katakana and Hiragana",
+      "goal": "Prepare for the JLPT N5 exam with an intuition-first visual model",
+      "level": "beginner"
+    },
+    "courseAngle": {
+      "title": "N5 Japanese Grammar Blueprint",
+      "summary": "Master Japanese sentence geometry, verb systems, adjective inflections, and key functional structures using interactive building blocks.",
+      "scope": "Master N5 grammar structures tested on the JLPT exam",
+      "tone": "educational and structured"
+    }
+  },
+  "brief": {
+    "forWhom": "Beginners who know Hiragana and Katakana and are studying for the JLPT N5 examination",
+    "whatYouWillLearn": [
+      "How to position N5 particles (は, が, を, に, で) to construct flawless Japanese sentence structures",
+      "How to categorize Japanese verbs into three groups and conjugate them to polite forms",
+      "How to distinguish and conjugate I-adjectives and Na-adjectives across tenses",
+      "How to build essential request (te-kudasai), desire (tai), and suggestion (mashou) sentence patterns"
+    ],
+    "whatThisCourseIsNot": [
+      "A vocabulary or Kanji memorization course",
+      "A general introduction to Japanese culture or conversation"
+    ]
+  },
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "The Particles Blueprint (Sentence Geometry)",
+      "description": "Master N5 particles as sentence architectural anchors.",
+      "intro": "This section explains how to define topics, identify subjects, and set action coordinates using particles, shifting your thinking to Japanese SOV sentence layouts.",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "lesson-1",
+          "slug": "topic-and-subject",
+          "page": "01-topic-and-subject.html",
+          "title": "The Topic and Subject (は vs が)",
+          "estimatedMinutes": 5,
+          "summary": "Distinguish between the topic marker は (overall conversational frame) and the subject marker が (specific actor of the verb).",
+          "keywords": ["particle wa", "particle ga", "subject", "topic marker"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Which particle establishes the broad conversational frame (what we are talking about)?",
+                "options": [
+                  {
+                    "text": "The particle は (wa)",
+                    "correct": true,
+                    "feedback": "Correct. は marks the overall topic of the conversation, acting as a broad frame for whatever follows."
+                  },
+                  {
+                    "text": "The particle が (ga)",
+                    "correct": false,
+                    "feedback": "Not quite. が marks the specific subject doing the action, not the overall conversational topic."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "In the sentence 'わたしは りんごが すきです', why is が used with りんご (apple)?",
+                "options": [
+                  {
+                    "text": "Because 'りんご' is the specific object of the liking state, marked by が.",
+                    "correct": true,
+                    "feedback": "Correct. States of like/dislike, ability, or desire use が to mark the specific object of that state."
+                  },
+                  {
+                    "text": "Because 'りんご' is the topic of the entire paragraph.",
+                    "correct": false,
+                    "feedback": "Not quite. The topic is marked by は in 'わたしは' (as for me)."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-2",
+          "slug": "actions-and-locations",
+          "page": "02-actions-and-locations.html",
+          "title": "Direct Actions and Locations (を, に, で)",
+          "estimatedMinutes": 5,
+          "summary": "Anchor action coordinates using を (direct objects), に (destinations/targets), and で (active locations).",
+          "keywords": ["particle wo", "particle ni", "particle de", "destination"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "If you are eating an apple, which particle links the apple (りんご) to the verb eat (たべます)?",
+                "options": [
+                  {
+                    "text": "The particle を (wo)",
+                    "correct": true,
+                    "feedback": "Correct. を marks the direct object receiving the action of a transitive verb."
+                  },
+                  {
+                    "text": "The particle に (ni)",
+                    "correct": false,
+                    "feedback": "Not quite. に marks destinations, specific times, or indirect objects, not direct action targets."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "What is the difference between particles に and で when discussing locations?",
+                "options": [
+                  {
+                    "text": "に marks the destination of movement or static existence, while で marks the active location where an action takes place.",
+                    "correct": true,
+                    "feedback": "Correct. Use に for destinations (going to school) or existence (living in Tokyo), and で for active events (eating at a restaurant)."
+                  },
+                  {
+                    "text": "に is only used for past tense, and で is used for present tense.",
+                    "correct": false,
+                    "feedback": "Not quite. Particles are independent of verb tense structures."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-3",
+          "slug": "the-particle-connector",
+          "page": "03-the-particle-connector.html",
+          "title": "The Particle Connector",
+          "estimatedMinutes": 5,
+          "summary": "Practice constructing complete Japanese sentences dynamically using structural particle slots.",
+          "keywords": ["sentence builder", "interactive grammar", "particle alignment"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "In the standard Japanese sentence order, where does the verb always sit?",
+                "options": [
+                  {
+                    "text": "At the very end of the sentence.",
+                    "correct": true,
+                    "feedback": "Correct. Japanese is a Subject-Object-Verb (SOV) language; the main verb sits at the end of the sentence."
+                  },
+                  {
+                    "text": "At the very beginning, before the topic.",
+                    "correct": false,
+                    "feedback": "Not quite. English often has verbs near the beginning/middle, but Japanese places them at the absolute end."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "How does omitting words (like 'わたしは') affect Japanese sentences during active conversation?",
+                "options": [
+                  {
+                    "text": "Omitting them is highly common and natural if the topic is already obvious to the listener.",
+                    "correct": true,
+                    "feedback": "Correct! Japanese heavily omits pronouns like 'I' or 'you' if the context makes it clear who is speaking."
+                  },
+                  {
+                    "text": "It makes the sentence grammatically invalid for JLPT exams.",
+                    "correct": false,
+                    "feedback": "Not quite. Omissions are fully natural and grammatically accepted in natural Japanese speech and reading passages."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "Verb Shapes (Conjugations and Politeness)",
+      "description": "Categorize verbs and bridge plain dictionary forms to polite tenses.",
+      "intro": "This section explains how to classify any Japanese verb into three standard groups and conjugate them into polite present, past, and negative forms.",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "lesson-4",
+          "slug": "verb-groups",
+          "page": "04-verb-groups.html",
+          "title": "Verb Groups (Group 1, 2, and Irregular)",
+          "estimatedMinutes": 5,
+          "summary": "Classify N5 verbs into three distinct groups based on their plain dictionary endings.",
+          "keywords": ["verb groups", "group 1", "group 2", "irregular verbs"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "To which group does the verb たべる (taberu - to eat) belong?",
+                "options": [
+                  {
+                    "text": "Group 2 (Ru-verbs)",
+                    "correct": true,
+                    "feedback": "Correct. たべる ends in 'eru', making it a classic Group 2 (Ru-verb)."
+                  },
+                  {
+                    "text": "Group 1 (U-verbs)",
+                    "correct": false,
+                    "feedback": "Not quite. While it ends in 'ru', the sound preceding 'ru' is 'be' (e-row), which places it in Group 2."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "Which two verbs make up the Irregular Group 3 in N5 grammar?",
+                "options": [
+                  {
+                    "text": "する (suru - to do) and くる (kuru - to come)",
+                    "correct": true,
+                    "feedback": "Correct! する and くる are the only two irregular Group 3 verbs in N5 grammar."
+                  },
+                  {
+                    "text": "行く (iku - to go) and 話す (hanasu - to speak)",
+                    "correct": false,
+                    "feedback": "Not quite. 行く and 話す are Group 1 (U-verbs) because they end in 'ku' and 'su'."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-5",
+          "slug": "the-polite-masu-bridge",
+          "page": "05-the-polite-masu-bridge.html",
+          "title": "The Polite Masu Bridge",
+          "estimatedMinutes": 5,
+          "summary": "Conjugate plain dictionary verbs into polite 〜ます forms across present, past, and negative tenses.",
+          "keywords": ["masu form", "polite Japanese", "verb stem", "present past negative"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "What is the polite past positive ending for a verb?",
+                "options": [
+                  {
+                    "text": "〜ました (-mashita)",
+                    "correct": true,
+                    "feedback": "Correct. 〜ました is the polite past positive form (e.g. たべました - ate)."
+                  },
+                  {
+                    "text": "〜ません (-masen)",
+                    "correct": false,
+                    "feedback": "Not quite. 〜ません is the polite present negative ending (e.g. たべません - do not eat)."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "How do you conjugate the Group 1 verb かく (kaku - to write) into the polite present form?",
+                "options": [
+                  {
+                    "text": "Shift the dictionary ending 'ku' to 'ki' (i-row) and add ます, forming かきます (kakimasu).",
+                    "correct": true,
+                    "feedback": "Correct. Group 1 U-verbs conjugate by shifting their final dictionary kana to the corresponding 'i-row' sound before adding ます."
+                  },
+                  {
+                    "text": "Just drop 'ku' and add ます, forming かます.",
+                    "correct": false,
+                    "feedback": "Not quite. You must perform the sound shift to the 'i-row' (ku -> ki) first."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-6",
+          "slug": "the-verb-form-conjugator",
+          "page": "06-the-verb-form-conjugator.html",
+          "title": "The Verb Form Conjugator",
+          "estimatedMinutes": 5,
+          "summary": "Practice real-time verb grouping and polite conjugation steps using the interactive form builder.",
+          "keywords": ["conjugation practice", "kana sound shifts", "active verb conjugation"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "How do you form the polite stem (masu-stem) of a Group 2 (Ru-verb) like みる (miru - to see)?",
+                "options": [
+                  {
+                    "text": "Simply drop the final る (ru) ending.",
+                    "correct": true,
+                    "feedback": "Correct! For Group 2 verbs, dropping the final る gives you the polite stem (e.g., み is the stem of みる)."
+                  },
+                  {
+                    "text": "Shift る to り and add ます.",
+                    "correct": false,
+                    "feedback": "Not quite. Group 1 verbs undergo i-row shifts, but Group 2 verbs simply drop their final る completely."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "What is the polite present negative form of the irregular verb する (to do)?",
+                "options": [
+                  {
+                    "text": "しません (shimasen)",
+                    "correct": true,
+                    "feedback": "Correct. する becomes し (stem) + ません (polite present negative)."
+                  },
+                  {
+                    "text": "すりません (surimasen)",
+                    "correct": false,
+                    "feedback": "Not quite. する is irregular; its stem is し, not すり."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-3",
+      "title": "Modifying Nouns (I-Adjectives vs. Na-Adjectives)",
+      "description": "Distinguish adjective tribes and master their independent inflection pathways.",
+      "intro": "This section explains the grammatical line dividing い-adjectives and な-adjectives, teaching you how to use them as modifiers and conjugate them across tenses.",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "lesson-7",
+          "slug": "two-adjective-tribes",
+          "page": "07-two-adjective-tribes.html",
+          "title": "Two Adjective Tribes",
+          "estimatedMinutes": 5,
+          "summary": "Recognize い-adjectives and な-adjectives and how they modify nouns directly.",
+          "keywords": ["adjectives", "i-adjective", "na-adjective", "noun modifier"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Which adjective tribe requires adding a specific connector particle before modifying a noun directly?",
+                "options": [
+                  {
+                    "text": "Na-adjectives (which require な before the noun, e.g. しずかな へや).",
+                    "correct": true,
+                    "feedback": "Correct. Na-adjectives behave like noun-adjuncts and need 'な' to modify a noun directly."
+                  },
+                  {
+                    "text": "I-adjectives (which require い to drop before the noun).",
+                    "correct": false,
+                    "feedback": "Not quite. I-adjectives modify nouns directly with zero changes, keeping their final 'い' (e.g. さむい ひ - cold day)."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "Although きれい (kirei - beautiful/clean) ends with the sound 'i', why is it a Na-adjective?",
+                "options": [
+                  {
+                    "text": "Because it is written with Kanji or represents a classical root ending in 'ei', making it an exception to the 'i-row' rule.",
+                    "correct": true,
+                    "feedback": "Correct. A few common N5 adjectives (like きれい, ゆうめい, きらい) end in 'i' phonetically but behave strictly as な-adjectives."
+                  },
+                  {
+                    "text": "Because it only describes non-physical things.",
+                    "correct": false,
+                    "feedback": "Not quite. Adjective categories are determined strictly by morphological behavior, not semantic abstractness."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-8",
+          "slug": "adjective-conjugations",
+          "page": "08-adjective-conjugations.html",
+          "title": "Adjective Conjugations",
+          "estimatedMinutes": 5,
+          "summary": "Conjugate い-adjectives and な-adjectives across present, past, and negative forms.",
+          "keywords": ["adjective conjugation", "i-adjective conjugation", "na-adjective past negative"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "How do you conjugate the い-adjective さむい (samui - cold) into the past positive form?",
+                "options": [
+                  {
+                    "text": "Drop the final い and add かった, forming さむかった (samukatta).",
+                    "correct": true,
+                    "feedback": "Correct. い-adjectives conjugate tenses by dropping their final い and attaching かった (past) or くない (negative)."
+                  },
+                  {
+                    "text": "Add でした directly to form さむいです。",
+                    "correct": false,
+                    "feedback": "Not quite. Adding でした directly to a plain adjective (e.g., さむいでひ) is grammatically incorrect in classic Japanese structures, although 'さむかったです' is used politely."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "What is the plain present negative form of the な-adjective しずか (shizuka - quiet)?",
+                "options": [
+                  {
+                    "text": "しずかじゃない (shizuka janai)",
+                    "correct": true,
+                    "feedback": "Correct. Na-adjectives behave like nouns, using じゃない (present negative) or じゃありません (polite negative)."
+                  },
+                  {
+                    "text": "しずかくない (shizukakunai)",
+                    "correct": false,
+                    "feedback": "Not quite. 'しずかくない' attempts to apply い-adjective rules to a な-adjective, which is incorrect."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-9",
+          "slug": "the-adjective-modulator",
+          "page": "09-the-adjective-modulator.html",
+          "title": "The Adjective Modulator",
+          "estimatedMinutes": 5,
+          "summary": "Practice inflecting both adjective categories across tenses and polarities using the interactive modifier.",
+          "keywords": ["adjective practice", "inflection tuning", "adjective comparison"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Which of these is the correct polite past negative form of the い-adjective おもしろい (interesting)?",
+                "options": [
+                  {
+                    "text": "おもしろくなかったです (omoshirokunakatta desu)",
+                    "correct": true,
+                    "feedback": "Correct.おもしろい -> drop い -> add くない (negative) -> drop い -> add かった (past) -> add です (polite)."
+                  },
+                  {
+                    "text": "おもしろいじゃないでした (omoshiroi janai deshita)",
+                    "correct": false,
+                    "feedback": "Not quite. That is a double error: applying na-adjective negative rules and double past endings."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "What happens to the な-adjective ゆうめい (famous) in the past polite form?",
+                "options": [
+                  {
+                    "text": "It becomes ゆうめいでした (yumei deshita).",
+                    "correct": true,
+                    "feedback": "Correct. Na-adjectives act like nouns, simply adding でした to denote past polite state."
+                  },
+                  {
+                    "text": "It drops い and adds かった, forming ゆうめかった.",
+                    "correct": false,
+                    "feedback": "Not quite. Even though it ends in 'i', ゆうめい is a な-adjective, so it cannot inflect via かった."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "section-4",
+      "title": "Survival Grammar (Requests and Desires)",
+      "description": "Construct high-frequency request, desire, and proposal patterns for the N5 exam.",
+      "intro": "This final section teaches you how to link verbs to functional endings, enabling you to ask for things, express wants, and make friendly suggestions.",
+      "estimatedMinutes": 15,
+      "lessons": [
+        {
+          "id": "lesson-10",
+          "slug": "the-request-shape",
+          "page": "10-the-request-shape.html",
+          "title": "The Request Shape (〜てください)",
+          "estimatedMinutes": 5,
+          "summary": "Master the 〜て (Te-form) transformation and append ください to build polite requests.",
+          "keywords": ["te form", "kudasai", "polite request", "survival Japanese"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "How do you conjugate the Group 2 verb たべる (to eat) into the Te-form?",
+                "options": [
+                  {
+                    "text": "Drop る and add て, forming たべて (tabete).",
+                    "correct": true,
+                    "feedback": "Correct. Group 2 verbs form their Te-form by dropping る and adding て directly."
+                  },
+                  {
+                    "text": "Shift る to って, forming たべって.",
+                    "correct": false,
+                    "feedback": "Not quite. That is a Group 1 conjugation rule, not a Group 2 rule."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "What is the polite request to 'please write' using the Group 1 verb かく (kaku)?",
+                "options": [
+                  {
+                    "text": "かいてください (kaite kudasai)",
+                    "correct": true,
+                    "feedback": "Correct! Group 1 verbs ending in 'ku' shift to 'ite' in the Te-form (except 行く which becomes 行って), forming かいてください."
+                  },
+                  {
+                    "text": "かきてください (kakite kudasai)",
+                    "correct": false,
+                    "feedback": "Not quite. You must apply the Group 1 'ku' -> 'ite' sound change."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-11",
+          "slug": "desires-and-suggestions",
+          "page": "11-desires-and-suggestions.html",
+          "title": "Desires and Suggestions (〜たい and 〜ましょう)",
+          "estimatedMinutes": 5,
+          "summary": "Express personal wants using 〜たいです and propose actions using 〜ましょう by linking to verb stems.",
+          "keywords": ["tai desu", "mashou", "desires", "suggestions", "verb stem"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "How do you conjugate いく (iku - to go) to say 'I want to go' politely?",
+                "options": [
+                  {
+                    "text": "Find the polite stem いき (iki) and add たいです, forming いきたいです (ikitai desu).",
+                    "correct": true,
+                    "feedback": "Correct. Drop ます from the polite form and attach たいです to express personal desire."
+                  },
+                  {
+                    "text": "Add たい directly to the dictionary form, forming いくたいです.",
+                    "correct": false,
+                    "feedback": "Not quite. You must attach 〜たい to the polite verb stem, not the plain dictionary form."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "What is the polite suggestion 'let's eat' using the verb たべる?",
+                "options": [
+                  {
+                    "text": "たべましょう (tabemashou)",
+                    "correct": true,
+                    "feedback": "Correct! Drop ます from polite たべます and attach ましょう to invite or suggest an action."
+                  },
+                  {
+                    "text": "たべるましょう (taberumashou)",
+                    "correct": false,
+                    "feedback": "Not quite. Suffixes like ましょう are appended to the polite stem, not the dictionary form."
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "id": "lesson-12",
+          "slug": "the-survival-phrase-builder",
+          "page": "12-the-survival-phrase-builder.html",
+          "title": "The Survival Phrase Builder",
+          "estimatedMinutes": 5,
+          "summary": "Assemble complete requests, suggestions, and desires interactively and complete your N5 Noun/Verb certification.",
+          "keywords": ["survival builder", "exam prep", "functional practice"],
+          "selfCheck": {
+            "questions": [
+              {
+                "id": "q1",
+                "prompt": "Which grammatical shape acts as the base for building BOTH 'want to do' (〜たい) and 'let's do' (〜ましょう) patterns?",
+                "options": [
+                  {
+                    "text": "The polite ます-stem (the verb form with ます removed).",
+                    "correct": true,
+                    "feedback": "Correct. Both 〜たい and 〜ましょう attach directly to the verb stem (ます-stem)."
+                  },
+                  {
+                    "text": "The plain て-form (Te-form).",
+                    "correct": false,
+                    "feedback": "Not quite. The Te-form is used for requests (〜てください) and progressive states, not desires or suggestions."
+                  }
+                ]
+              },
+              {
+                "id": "q2",
+                "prompt": "What is the polite request to 'please come' using the irregular verb くる (kuru)?",
+                "options": [
+                  {
+                    "text": "きてください (kite kudasai)",
+                    "correct": true,
+                    "feedback": "Correct. The irregular verb くる conjugates to き in its Te-form, creating きてください."
+                  },
+                  {
+                    "text": "くりてください (kurite kudasai)",
+                    "correct": false,
+                    "feedback": "Not quite. くる is irregular and does not conjugate as a regular Group 1 or Group 2 verb."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "wrapUp": {
+    "title": "JLPT N5 Certification Achieved",
+    "summary": "You have constructed solid grammatical foundations for the JLPT N5 exam, encompassing sentence geometry particles, verb groupings, adjective inflections, and core survival shapes.",
+    "nextTopics": [
+      "JLPT N4 grammar including passive, causative, and potential verbs",
+      "Core honorifics (Keigo) structures",
+      "Complex coordinate clauses and modifying clauses"
+    ],
+    "references": [
+      {
+        "label": "Genki I: An Integrated Course in Elementary Japanese",
+        "kind": "book"
+      },
+      {
+        "label": "Tae Kim's Guide to Japanese Grammar",
+        "kind": "book"
+      }
+    ]
+  }
+}

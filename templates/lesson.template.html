@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{LESSON_TITLE}} — {{COURSE_TITLE}}</title>
+  <meta name="description" content="{{LESSON_SUMMARY}}" />
+  <link rel="stylesheet" href="./theme.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page-kind="lesson" data-course-slug="{{COURSE_SLUG}}" data-lesson-id="{{LESSON_ID}}">
+  <div class="page-wrapper">
+    <div class="page-tools page-tools-split">
+      <button type="button" class="theme-toggle" id="theme-toggle">Switch to dark</button>
+      <button type="button" class="bookmark-btn" id="bookmark-toggle" aria-pressed="false">Save lesson</button>
+    </div>
+
+    <nav class="nav-header">
+      <a href="index.html" class="nav-back">← Back to course</a>
+      <span class="nav-position">Lesson {{LESSON_NUMBER}} of {{LESSON_COUNT}}</span>
+    </nav>
+
+    <div class="progress-container"><div class="progress-bar" style="width: {{COURSE_PROGRESS_PERCENT}}%"></div></div>
+    <p class="progress-label">{{SECTION_LABEL}}</p>
+
+    <header class="lesson-header">
+      <span class="lesson-number">Lesson {{LESSON_NUMBER}}</span>
+      <h1>{{LESSON_TITLE}}</h1>
+      <p class="lesson-subtitle">{{LESSON_SUMMARY}}</p>
+      <div class="tag-row lesson-tag-row">
+        <span class="tag">{{LESSON_TIME}}</span>
+        <span class="tag" id="lesson-status-pill">Not completed yet</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="lesson-slides" class="lesson-slides">
+        {{LESSON_CONTENT_HTML}}
+
+        <div class="slide self-check-slide" data-slide-type="self-check">
+          <section class="self-check" aria-labelledby="self-check-title">
+            <h2 id="self-check-title" class="self-check-title">Check your understanding</h2>
+            <p class="self-check-note">Answer both questions to mark this lesson complete.</p>
+            {{SELF_CHECK_HTML}}
+          </section>
+        </div>
+
+        {{OPTIONAL_COMPLETION_HTML}}
+      </div>
+
+      <div class="slide-nav-controls" id="slide-nav-controls">
+        <button id="slide-prev-btn" class="nav-btn playground-btn-secondary" style="flex: 1; display: none;">← Previous</button>
+        <button id="slide-next-btn" class="nav-btn start-btn" style="flex: 1; margin-top: 0;">Continue</button>
+      </div>
+    </main>
+
+    <div class="nav-footer">
+      {{PREVIOUS_LESSON_LINK_HTML}}
+      {{NEXT_LESSON_LINK_HTML}}
+    </div>
+  </div>
+
+  <script id="page-data" type="application/json">{{EMBEDDED_PAGE_DATA_JSON}}</script>
+  <script src="./app.js"></script>
+</body>
+</html>
